@@ -1,36 +1,87 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Craftly Internet — Full-Stack Platform
+
+A social media platform for Bangladeshi developers, powered by Craftly Robot. Built with Next.js, Prisma, and SQLite.
+
+## Tech Stack
+
+- **Frontend:** Next.js 16 (App Router) + Tailwind CSS
+- **Backend:** Next.js Server Actions + Route Handlers
+- **Database:** SQLite via Prisma ORM v7 + better-sqlite3 adapter
+- **Auth:** NextAuth.js v5 (credentials provider)
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+# Install dependencies
+npm install
+
+# Copy environment variables
+cp .env.example .env
+
+# Generate Prisma client
+npx prisma generate
+
+# Run database migrations
+npx prisma migrate dev
+
+# Seed demo data
+npx tsx prisma/seed.ts
+
+# Start dev server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Demo Account
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Email:** alif@craftly.io
+- **Password:** demo1234
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+├── app/
+│   ├── (auth)/          # Login, Register pages
+│   ├── (main)/          # Feed, Explore, Profile, etc.
+│   ├── actions/         # Server Actions (auth, post)
+│   └── api/auth/        # NextAuth route handler
+├── components/          # Reusable UI components
+├── lib/                 # Auth config, DB client, schemas
+└── generated/prisma/    # Auto-generated Prisma client
+prisma/
+├── schema.prisma        # Database schema
+├── migrations/          # Migration history
+└── seed.ts              # Demo data seeder
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Pages
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Route | Description |
+|---|---|
+| `/` | Social feed with posts |
+| `/login` | Login with email/password |
+| `/register` | Create new account |
+| `/profile` | User profile |
+| `/explore` | Developer directory (coming soon) |
+| `/apps` | App showcase (coming soon) |
+| `/messages` | Messaging (coming soon) |
+| `/notifications` | Notifications (coming soon) |
+| `/settings` | User settings + sign out |
 
-## Deploy on Vercel
+## Roadmap
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- [x] Phase 1: Foundation (Auth, Layout, Feed)
+- [ ] Phase 2: Posts & Profile (CRUD, image upload)
+- [ ] Phase 3: Social (Like, Comment, Follow)
+- [ ] Phase 4: Explore & Search
+- [ ] Phase 5: Real-time Messaging
+- [ ] Phase 6: Notifications
+- [ ] Phase 7: App Showcase & Portfolio
+- [ ] Phase 8: Settings & Admin
+- [ ] Phase 9: Deployment
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+© 2026 Craftly Internet. From Bangladesh for the World.
